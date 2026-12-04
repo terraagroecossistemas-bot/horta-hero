@@ -4,9 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Horta Hero 5.0 - Missão Regenerativa</title>
-    <!-- Conteúdo completo restaurado -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        :root {
+            --primary: #2D5A27;
+            --secondary: #4A7C44;
+            --accent: #86B049;
+            --bg: #F8FAF7;
+            --card: #FFFFFF;
+            --text: #1A2E19;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .screen { display: none; min-height: 100vh; }
+        .screen.active { display: block; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary:active { transform: scale(0.96); }
+        .premium-shadow { box-shadow: 0 10px 30px rgba(45, 90, 39, 0.08); }
+        .onboarding-dot { width: 8px; height: 8px; border-radius: 50%; background: #D1D5DB; }
+        .onboarding-dot.active { width: 24px; background: var(--primary); }
+    </style>
 </head>
 <body>
-    <h1>Restaurando...</h1>
+
+    <!-- SPLASH -->
+    <div id="screen-splash" class="screen active flex flex-col items-center justify-center bg-white p-8 text-center min-h-screen">
+        <div class="mb-8">
+            <img src="https://cdn-icons-png.flaticon.com/512/628/628283.png" class="w-32 h-32 mx-auto" alt="Logo">
+        </div>
+        <h1 class="text-4xl font-extrabold text-[#2D5A27] mb-2">Horta Hero</h1>
+        <p class="text-gray-500 mb-12">Cada semente muda o futuro.</p>
+        <button onclick="showScreen('screen-onboarding')" class="btn-primary w-full max-w-sm py-4 rounded-2xl font-bold text-lg premium-shadow">Começar</button>
+    </div>
+
+    <!-- ONBOARDING -->
+    <div id="screen-onboarding" class="screen bg-white p-8 min-h-screen">
+        <div class="flex justify-center gap-2 mb-12">
+            <div class="onboarding-dot active"></div>
+            <div class="onboarding-dot"></div>
+            <div class="onboarding-dot"></div>
+        </div>
+        <div class="text-center mb-12">
+            <img src="https://img.icons8.com/color/480/hand-planting.png" class="w-64 h-64 mx-auto mb-8" alt="Onboarding">
+            <h2 class="text-3xl font-bold mb-4">Plante alimentos</h2>
+            <p class="text-gray-500">Ganha créditos climáticos e transforme sua realidade local.</p>
+        </div>
+        <button onclick="showScreen('screen-cadastro')" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg premium-shadow">Próximo</button>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="screen-cadastro" class="screen p-6 min-h-screen">
+        <div class="flex items-center mb-8">
+            <button onclick="showScreen('screen-onboarding')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-4">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <h2 class="text-2xl font-bold">Criar Conta</h2>
+        </div>
+        <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-bold mb-2">Nome Completo</label>
+                <input type="text" id="user-name" placeholder="Como quer ser chamado?" class="w-full p-4 rounded-2xl border-none bg-white premium-shadow">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-2">Tipo de Guardião</label>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="selectType('Urbano')" id="type-urbano" class="p-4 rounded-2xl bg-white premium-shadow border-2 border-transparent">
+                        <i class="fa-solid fa-city mb-2 text-xl"></i>
+                        <div class="font-bold">Urbano</div>
+                    </button>
+                    <button onclick="selectType('Agricultor')" id="type-agricultor" class="p-4 rounded-2xl bg-white premium-shadow border-2 border-transparent">
+                        <i class="fa-solid fa-tractor mb-2 text-xl"></i>
+                        <div class="font-bold">Agricultor</div>
+                    </button>
+                </div>
+            </div>
+            <button onclick="finishRegistration()" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg premium-shadow mt-8">Cadastrar</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SIMPLES -->
+    <div id="screen-dashboard" class="screen p-6 min-h-screen">
+        <h2 class="text-2xl font-bold mb-4">Olá, <span id="display-name">Guardião</span>! 🌱</h2>
+        <p class="text-gray-600 mb-6">Bem-vindo ao Horta Hero!</p>
+        <div class="bg-emerald-50 p-6 rounded-3xl mb-6">
+            <h3 class="font-bold mb-2">Guia Biodinâmico de Hoje</h3>
+            <p id="dica-biodinamica">Carregando...</p>
+        </div>
+        <button onclick="alert('Funcionalidade em restauração. Em breve o app completo volta!')" class="btn-primary w-full py-4 rounded-2xl font-bold">Continuar Explorando</button>
+    </div>
+
+    <script>
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const el = document.getElementById(id);
+            if (el) el.classList.add('active');
+            else console.warn('Tela não encontrada:', id);
+        }
+
+        let selectedType = 'Urbano';
+
+        function selectType(type) {
+            selectedType = type;
+            document.getElementById('type-urbano').style.borderColor = type === 'Urbano' ? '#2D5A27' : 'transparent';
+            document.getElementById('type-agricultor').style.borderColor = type === 'Agricultor' ? '#2D5A27' : 'transparent';
+        }
+
+        function finishRegistration() {
+            const name = document.getElementById('user-name').value.trim() || 'Guardião';
+            localStorage.setItem('hortaHeroUser', JSON.stringify({ name, type: selectedType }));
+            document.getElementById('display-name').textContent = name;
+            showScreen('screen-dashboard');
+            // Simple biodynamic tip
+            const tips = [
+                'Hoje é dia de influência de Raiz. Ideal para plantar cenoura, beterraba e cuidar do solo!',
+                'Dia de Folha. Perfeito para alface, couve e hortaliças folhosas.',
+                'Influência de Flor. Bom para plantar flores e ervas aromáticas.',
+                'Dia de Fruto. Ideal para tomate, pimentão e frutíferas.'
+            ];
+            document.getElementById('dica-biodinamica').textContent = tips[Math.floor(Math.random() * tips.length)];
+        }
+
+        // Check if already registered
+        window.onload = function() {
+            const user = localStorage.getItem('hortaHeroUser');
+            if (user) {
+                const data = JSON.parse(user);
+                document.getElementById('display-name').textContent = data.name;
+                showScreen('screen-dashboard');
+            }
+        };
+    </script>
 </body>
 </html>
