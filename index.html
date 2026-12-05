@@ -1,1 +1,151 @@
-PLACEHOLDER_TOO_LARGE
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Horta Hero 5.0</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--primary:#2D5A27;--secondary:#4A7C44;--bg:#F8FAF7;--text:#1A2E19}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;overflow-x:hidden}
+.screen{display:none!important;min-height:100vh;padding-bottom:90px}
+.screen.active{display:block!important}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;cursor:pointer}
+.btn-primary:active{transform:scale(.97)}
+.premium-shadow{box-shadow:0 8px 24px rgba(45,90,39,.1)}
+.nav-item{color:#9CA3AF}.nav-item.active{color:var(--primary)}
+.card-gradient{background:linear-gradient(135deg,#2D5A27,#4A7C44)}
+</style>
+</head>
+<body>
+<div id="screen-splash" class="screen active">
+<div class="flex flex-col items-center justify-center min-h-screen bg-white p-8 text-center">
+<img src="https://cdn-icons-png.flaticon.com/512/628/628283.png" class="w-28 h-28 mb-6" alt="Logo">
+<h1 class="text-4xl font-extrabold text-[#2D5A27] mb-2">Horta Hero</h1>
+<p class="text-gray-500 mb-10">Cada semente muda o futuro.</p>
+<button onclick="showScreen('screen-onboarding')" class="btn-primary w-full max-w-sm py-4 rounded-2xl font-bold text-lg premium-shadow">Começar</button>
+</div></div>
+
+<div id="screen-onboarding" class="screen">
+<div class="flex flex-col min-h-screen bg-white p-8">
+<div class="flex-1 flex flex-col items-center justify-center text-center">
+<img src="https://img.icons8.com/color/480/hand-planting.png" class="w-52 h-52 mb-6" alt="Plante">
+<h2 class="text-3xl font-bold mb-3">Plante alimentos</h2>
+<p class="text-gray-500 px-4">Ganhe créditos climáticos e transforme sua realidade local.</p>
+</div>
+<button onclick="showScreen('screen-cadastro')" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg premium-shadow">Próximo</button>
+</div></div>
+
+<div id="screen-cadastro" class="screen">
+<div class="p-6">
+<div class="flex items-center mb-6">
+<button onclick="showScreen('screen-onboarding')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button>
+<h2 class="text-2xl font-bold">Criar Conta</h2>
+</div>
+<input id="user-name" type="text" placeholder="Seu nome" class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none">
+<button onclick="finishRegistration()" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg">Cadastrar</button>
+</div></div>
+
+<div id="screen-dashboard" class="screen">
+<div class="p-5">
+<p class="text-gray-500 text-sm">Olá, <span id="display-name">Guardião</span>!</p>
+<h2 class="text-2xl font-extrabold text-emerald-800 mb-5">Horta Hero</h2>
+
+<div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-3xl mb-4 border border-amber-200 premium-shadow">
+<div class="flex justify-between items-start mb-2">
+<div><p class="text-[10px] font-bold text-amber-800 uppercase">Guia Biodinâmico</p>
+<p class="font-bold text-amber-900" id="data-biodinamica">Hoje</p></div>
+<div class="text-center"><div class="text-4xl" id="lua-desenho">🌙</div>
+<p class="text-xs font-bold text-amber-700" id="fase-lunar">Lua</p></div>
+</div>
+<div class="bg-white/70 p-3 rounded-2xl"><p class="text-sm text-amber-900" id="dica-biodinamica">Carregando...</p></div>
+</div>
+
+<div class="card-gradient p-5 rounded-3xl text-white mb-4 premium-shadow">
+<p class="text-sm opacity-80">CO₂ Sequestrado</p>
+<h1 class="text-3xl font-black"><span id="stat-co2">0.0</span> kg</h1>
+</div>
+
+<div class="grid grid-cols-2 gap-3 mb-5">
+<div class="bg-white p-4 rounded-2xl premium-shadow text-center">
+<p class="text-xs text-gray-500">AgriEcoCoins</p>
+<p class="font-bold text-xl" id="stat-coins">0</p>
+</div>
+<div class="bg-white p-4 rounded-2xl premium-shadow text-center">
+<p class="text-xs text-gray-500">Plantas</p>
+<p class="font-bold text-xl" id="stat-plants">0</p>
+</div>
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+<button onclick="showScreen('screen-catalog')" class="bg-white p-5 rounded-3xl premium-shadow text-left">
+<div class="text-3xl mb-1">🌿</div><h4 class="font-bold">Catálogo</h4></button>
+<button onclick="showScreen('screen-mygarden')" class="bg-white p-5 rounded-3xl premium-shadow text-left">
+<div class="text-3xl mb-1">🌱</div><h4 class="font-bold">Minha Horta</h4></button>
+<button onclick="showScreen('screen-planner')" class="bg-white p-5 rounded-3xl premium-shadow text-left">
+<div class="text-3xl mb-1">📅</div><h4 class="font-bold">Planejador</h4></button>
+<button onclick="alert('Em breve!')" class="bg-white p-5 rounded-3xl premium-shadow text-left">
+<div class="text-3xl mb-1">🔬</div><h4 class="font-bold">Diagnóstico</h4></button>
+</div>
+</div></div>
+
+<div id="screen-catalog" class="screen">
+<div class="p-5">
+<div class="flex items-center mb-4">
+<button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button>
+<h2 class="text-2xl font-bold">Catálogo</h2>
+</div>
+<input id="search-plants" oninput="filterPlants()" placeholder="Buscar..." class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none">
+<div id="plant-list" class="grid grid-cols-2 gap-3"></div>
+</div></div>
+
+<div id="screen-mygarden" class="screen">
+<div class="p-5">
+<div class="flex items-center mb-4">
+<button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button>
+<h2 class="text-2xl font-bold">Minha Horta</h2>
+</div>
+<div id="my-garden-list"></div>
+</div></div>
+
+<div id="screen-planner" class="screen">
+<div class="p-5">
+<div class="flex items-center mb-4">
+<button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button>
+<h2 class="text-2xl font-bold">Planejador</h2>
+</div>
+<div class="bg-white rounded-3xl p-5 premium-shadow space-y-4">
+<input id="horta-size" type="number" value="10" class="w-full p-3 rounded-xl bg-gray-50 border-0" placeholder="m²">
+<select id="climate-select" class="w-full p-3 rounded-xl bg-gray-50 border-0">
+<option>Subtropical (SC)</option><option>Tropical</option><option>Temperado</option>
+</select>
+<button onclick="generatePlan()" class="btn-primary w-full py-3 rounded-xl font-bold">Gerar Plano</button>
+<div id="plan-result"></div>
+</div></div></div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t py-2 z-50 hidden">
+<div class="flex justify-around max-w-lg mx-auto">
+<div onclick="showScreen('screen-dashboard')" class="nav-item active flex flex-col items-center text-xs"><i class="fas fa-home text-lg"></i><span>Home</span></div>
+<div onclick="showScreen('screen-catalog')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-leaf text-lg"></i><span>Catálogo</span></div>
+<div onclick="showScreen('screen-mygarden')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-seedling text-lg"></i><span>Horta</span></div>
+<div onclick="showScreen('screen-planner')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-calendar text-lg"></i><span>Plano</span></div>
+</div></nav>
+
+<script>
+let plantas=[],minhaHorta=JSON.parse(localStorage.getItem('minhaHorta')||'[]'),userXP=+localStorage.getItem('userXP')||0,userCoins=+localStorage.getItem('userCoins')||0,userCO2=+localStorage.getItem('userCO2')||0;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');const nav=document.getElementById('bottom-nav');const mains=['screen-dashboard','screen-catalog','screen-mygarden','screen-planner'];if(mains.includes(id)){nav.classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));const i={screen-dashboard:0,screen-catalog:1,screen-mygarden:2,screen-planner:3}[id];document.querySelectorAll('.nav-item')[i]?.classList.add('active')}else nav.classList.add('hidden');if(id==='screen-catalog')renderPlants();if(id==='screen-mygarden')renderMyHorta();if(id==='screen-dashboard')updateDash()}
+function finishRegistration(){const n=(document.getElementById('user-name').value||'Guardião').trim();localStorage.setItem('hortaHeroUser',JSON.stringify({name:n}));document.getElementById('display-name').textContent=n;showScreen('screen-dashboard');updateBiodynamic();updateDash()}
+function updateDash(){document.getElementById('stat-coins').textContent=userCoins;document.getElementById('stat-co2').textContent=userCO2.toFixed(1);document.getElementById('stat-plants').textContent=minhaHorta.length}
+function updateBiodynamic(){const d=new Date();document.getElementById('data-biodinamica').textContent=d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});const phases=[{e:'🌑',n:'Nova',t:'Ideal para raízes'},{e:'🌓',n:'Crescente',t:'Bom para folhas'},{e:'🌕',n:'Cheia',t:'Dia de frutos'},{e:'🌗',n:'Minguante',t:'Bom para flores'}];const p=phases[d.getDate()%4];document.getElementById('lua-desenho').textContent=p.e;document.getElementById('fase-lunar').textContent=p.n;document.getElementById('dica-biodinamica').textContent=p.t}
+async function loadPlants(){try{const r=await fetch('plantas.json');const d=await r.json();plantas=d.plantas||d||[]}catch(e){plantas=[{id:1,nome:'Tomate',tipo:'Fruto'},{id:2,nome:'Alface',tipo:'Folha'},{id:3,nome:'Cenoura',tipo:'Raiz'},{id:4,nome:'Manjericão',tipo:'Folha'},{id:5,nome:'Morango',tipo:'Fruto'}]}renderPlants()}
+function renderPlants(f){const list=document.getElementById('plant-list');if(!list)return;list.innerHTML='';(f||plantas).forEach(p=>{const em=p.tipo==='Fruto'?'🍅':p.tipo==='Raiz'?'🥕':'🥬';list.innerHTML+=`<div class="bg-white rounded-2xl overflow-hidden premium-shadow"><div class="h-20 bg-emerald-50 flex items-center justify-center text-3xl">${em}</div><div class="p-3"><h3 class="font-bold text-sm">${p.nome}</h3><p class="text-xs text-gray-500">${p.tipo||''}</p><button onclick="addToHorta(${p.id})" class="w-full mt-2 py-1.5 bg-emerald-700 text-white rounded-lg text-xs">+ Adicionar</button></div></div>`})}
+function filterPlants(){const t=(document.getElementById('search-plants').value||'').toLowerCase();renderPlants(plantas.filter(p=>p.nome.toLowerCase().includes(t)))}
+function addToHorta(id){const p=plantas.find(x=>x.id===id);if(!p)return;minhaHorta.push({...p,progresso:20});localStorage.setItem('minhaHorta',JSON.stringify(minhaHorta));userXP+=10;userCoins+=5;userCO2+=0.3;localStorage.setItem('userXP',userXP);localStorage.setItem('userCoins',userCoins);localStorage.setItem('userCO2',userCO2);alert('🌱 '+p.nome+' adicionada! +10 XP');updateDash()}
+function renderMyHorta(){const list=document.getElementById('my-garden-list');if(!list)return;if(!minhaHorta.length){list.innerHTML='<div class="text-center py-12 text-gray-400"><div class="text-5xl mb-2">🌱</div><p>Horta vazia</p><button onclick="showScreen(\'screen-catalog\')" class="mt-3 btn-primary px-5 py-2 rounded-xl text-sm">Ir ao Catálogo</button></div>';return}list.innerHTML=minhaHorta.map((p,i)=>`<div class="bg-white rounded-2xl p-4 premium-shadow flex gap-3 items-center mb-3"><div class="text-3xl">🌱</div><div class="flex-1"><h3 class="font-bold">${p.nome}</h3><p class="text-xs text-gray-500">${p.progresso||20}%</p></div><button onclick="minhaHorta.splice(${i},1);localStorage.setItem('minhaHorta',JSON.stringify(minhaHorta));renderMyHorta();updateDash()" class="text-red-400"><i class="fas fa-trash"></i></button></div>`).join('')}
+function generatePlan(){const s=document.getElementById('horta-size').value||10;const c=document.getElementById('climate-select').value;const r=plantas.slice(0,5).map(p=>p.nome).join(', ')||'Tomate, Alface, Cenoura';document.getElementById('plan-result').innerHTML=`<div class="bg-emerald-50 p-4 rounded-xl mt-3"><p><b>Área:</b> ${s}m²</p><p><b>Clima:</b> ${c}</p><p class="mt-2"><b>Sugestão:</b> ${r}</p></div>`}
+window.addEventListener('DOMContentLoaded',()=>{loadPlants();updateBiodynamic();const u=localStorage.getItem('hortaHeroUser');if(u){try{const d=JSON.parse(u);document.getElementById('display-name').textContent=d.name||'Guardião';showScreen('screen-dashboard');updateDash()}catch(e){}}});
+</script>
+</body>
+</html>
