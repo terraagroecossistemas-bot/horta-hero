@@ -1,1 +1,116 @@
-LOADING_FULL_VERSION
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Horta Hero 5.0 - Missão Regenerativa</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root{--primary:#2D5A27;--secondary:#4A7C44;--bg:#F8FAF7;--text:#1A2E19}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.screen{display:none!important;min-height:100vh;padding-bottom:100px}
+.screen.active{display:block!important;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;border:none;cursor:pointer}
+.btn-primary:active{transform:scale(.97)}
+.premium-shadow{box-shadow:0 8px 24px rgba(45,90,39,.1)}
+.nav-item{color:#9CA3AF;transition:all .2s}.nav-item.active{color:var(--primary)}
+.card-gradient{background:linear-gradient(135deg,#2D5A27,#4A7C44)}
+.book-content{line-height:1.75}.book-content h2{font-size:1.15rem;font-weight:700;margin:1.2rem 0 .6rem;color:var(--primary)}.book-content p{margin-bottom:.9rem}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2D5A27">
+</head>
+<body>
+
+<div id="screen-splash" class="screen active">
+  <div class="flex flex-col items-center justify-center min-h-screen bg-white p-8 text-center">
+    <img src="https://cdn-icons-png.flaticon.com/512/628/628283.png" class="w-28 h-28 mb-6" alt="Logo">
+    <h1 class="text-4xl font-extrabold text-[#2D5A27] mb-2">Horta Hero</h1>
+    <p class="text-gray-500 mb-10">Cada semente muda o futuro.</p>
+    <button onclick="showScreen('screen-onboarding')" class="btn-primary w-full max-w-sm py-4 rounded-2xl font-bold text-lg premium-shadow">Começar</button>
+  </div>
+</div>
+
+<div id="screen-onboarding" class="screen">
+  <div class="flex flex-col min-h-screen bg-white p-8">
+    <div class="flex-1 flex flex-col items-center justify-center text-center">
+      <img src="https://img.icons8.com/color/480/hand-planting.png" class="w-52 h-52 mb-6" alt="Plante">
+      <h2 class="text-3xl font-bold mb-3">Plante alimentos</h2>
+      <p class="text-gray-500 px-4">Ganhe créditos climáticos e transforme sua realidade local.</p>
+    </div>
+    <button onclick="showScreen('screen-cadastro')" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg premium-shadow">Próximo</button>
+  </div>
+</div>
+
+<div id="screen-cadastro" class="screen">
+  <div class="p-6">
+    <div class="flex items-center mb-6">
+      <button onclick="showScreen('screen-onboarding')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button>
+      <h2 class="text-2xl font-bold">Criar Conta</h2>
+    </div>
+    <input id="user-name" type="text" placeholder="Seu nome" class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none">
+    <button onclick="finishRegistration()" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg">Cadastrar</button>
+  </div>
+</div>
+
+<div id="screen-dashboard" class="screen">
+  <div class="p-5">
+    <p class="text-gray-500 text-sm">Olá, <span id="display-name">Guardião</span>!</p>
+    <h2 class="text-2xl font-extrabold text-emerald-800 mb-5">Horta Hero</h2>
+    <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-3xl mb-4 border border-amber-200 premium-shadow">
+      <div class="flex justify-between items-start mb-2">
+        <div><p class="text-[10px] font-bold text-amber-800 uppercase">Guia Biodinâmico</p><p class="font-bold text-amber-900" id="data-biodinamica">Hoje</p></div>
+        <div class="text-center"><div class="text-4xl" id="lua-desenho">🌙</div><p class="text-xs font-bold text-amber-700" id="fase-lunar">Lua</p></div>
+      </div>
+      <div class="bg-white/70 p-3 rounded-2xl"><p class="text-sm text-amber-900" id="dica-biodinamica">Carregando...</p></div>
+    </div>
+    <div class="card-gradient p-5 rounded-3xl text-white mb-4 premium-shadow"><p class="text-sm opacity-80">CO₂ Sequestrado</p><h1 class="text-3xl font-black"><span id="stat-co2">0.0</span> kg</h1></div>
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">AgriEcoCoins</p><p class="font-bold text-xl" id="stat-coins">0</p></div>
+      <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Plantas</p><p class="font-bold text-xl" id="stat-plants">0</p></div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="showScreen('screen-catalog')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌿</div><h4 class="font-bold text-sm">Catálogo</h4></button>
+      <button onclick="showScreen('screen-mygarden')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌱</div><h4 class="font-bold text-sm">Minha Horta</h4></button>
+      <button onclick="showScreen('screen-planner')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📅</div><h4 class="font-bold text-sm">Planejador</h4></button>
+      <button onclick="showScreen('screen-livro')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📖</div><h4 class="font-bold text-sm">Livro</h4></button>
+      <button onclick="showScreen('screen-saberes')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🎓</div><h4 class="font-bold text-sm">Ensino</h4></button>
+      <button onclick="showScreen('screen-receitas')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🍲</div><h4 class="font-bold text-sm">Receitas</h4></button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-catalog" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Catálogo</h2></div><input id="search-plants" oninput="filterPlants()" placeholder="Buscar..." class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none"><div id="plant-list" class="grid grid-cols-2 gap-3"></div></div></div>
+
+<div id="screen-mygarden" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Minha Horta</h2></div><div id="my-garden-list"></div></div></div>
+
+<div id="screen-planner" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Planejador</h2></div><div class="bg-white rounded-3xl p-5 premium-shadow space-y-4"><input id="horta-size" type="number" value="10" class="w-full p-3 rounded-xl bg-gray-50 border-0" placeholder="m²"><select id="climate-select" class="w-full p-3 rounded-xl bg-gray-50 border-0"><option>Subtropical (SC)</option><option>Tropical</option><option>Temperado</option></select><button onclick="generatePlan()" class="btn-primary w-full py-3 rounded-xl font-bold">Gerar Plano</button><div id="plan-result"></div></div></div></div>
+
+<div id="screen-livro" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">📖 Livro do Herói</h2></div><div class="bg-white rounded-3xl p-5 premium-shadow book-content"><h2>Capítulo 1 — A Semente do Futuro</h2><p>Toda grande transformação começa com uma semente. No Horta Hero, você não apenas planta alimentos: você planta regeneração, comunidade e esperança.</p><h2>Capítulo 2 — Solo Vivo</h2><p>O solo é um ser vivo. Cubra-o, alimente-o com compostagem, evite revolvê-lo em excesso. Um solo saudável produz plantas saudáveis e sequestra carbono.</p><h2>Capítulo 3 — Agricultura Biodinâmica</h2><p>A biodinâmica considera a influência da Lua e dos planetas. Dias de Raiz favorecem tubérculos; dias de Folha, hortaliças verdes; dias de Flor, ervas e flores; dias de Fruto, tomates e frutas.</p><h2>Capítulo 4 — Consórcios Inteligentes</h2><p>Plante tomate com manjericão, alface com cenoura, milho com feijão. Consórcios reduzem pragas e aumentam a produtividade de forma natural.</p><h2>Capítulo 5 — Créditos Climáticos</h2><p>Cada planta que você cultiva sequestra CO₂. No futuro, essas ações poderão gerar créditos de carbono e recompensas reais para comunidades regenerativas.</p><p class="text-emerald-700 font-semibold mt-6">Continue plantando. O planeta agradece. 🌱</p></div></div></div>
+
+<div id="screen-saberes" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🎓 Ensino & Saberes</h2></div><div class="space-y-4"><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">🌍</div><div><h3 class="font-bold">Preparando o Solo</h3><p class="text-xs text-gray-500">Compostagem, cobertura morta e vida microbiana</p></div></div></div><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-2xl">🌙</div><div><h3 class="font-bold">Calendário Biodinâmico</h3><p class="text-xs text-gray-500">Lua, elementos e melhores dias de plantio</p></div></div></div><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl">🤝</div><div><h3 class="font-bold">Consórcios Inteligentes</h3><p class="text-xs text-gray-500">Quais plantas se ajudam mutuamente</p></div></div></div><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center text-2xl">🐞</div><div><h3 class="font-bold">Controle Natural de Pragas</h3><p class="text-xs text-gray-500">Sem veneno, com biodiversidade</p></div></div></div><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-2xl">🌾</div><div><h3 class="font-bold">Sementes Crioulas</h3><p class="text-xs text-gray-500">Preservando a biodiversidade local</p></div></div></div><div class="bg-white rounded-2xl p-5 premium-shadow"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">🏘️</div><div><h3 class="font-bold">Horta Comunitária</h3><p class="text-xs text-gray-500">Organizando o plantio coletivo no bairro</p></div></div></div></div></div></div>
+
+<div id="screen-receitas" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🍲 Receitas da Horta</h2></div><div class="space-y-4"><div class="bg-white rounded-2xl p-5 premium-shadow"><h3 class="font-bold text-lg mb-1">Salada Viva de Alface e Rúcula</h3><p class="text-sm text-gray-600 mb-2">Folhas frescas + tomate + manjericão + azeite</p><span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">15 min</span></div><div class="bg-white rounded-2xl p-5 premium-shadow"><h3 class="font-bold text-lg mb-1">Sopa de Cenoura e Gengibre</h3><p class="text-sm text-gray-600 mb-2">Cenoura, gengibre, cebola e temperos da horta</p><span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">30 min</span></div><div class="bg-white rounded-2xl p-5 premium-shadow"><h3 class="font-bold text-lg mb-1">Pesto de Manjericão Caseiro</h3><p class="text-sm text-gray-600 mb-2">Manjericão fresco, alho, azeite e castanhas</p><span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">10 min</span></div><div class="bg-white rounded-2xl p-5 premium-shadow"><h3 class="font-bold text-lg mb-1">Chá de Hortelã e Camomila</h3><p class="text-sm text-gray-600 mb-2">Folhas frescas para relaxar e digestão</p><span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">5 min</span></div><div class="bg-white rounded-2xl p-5 premium-shadow"><h3 class="font-bold text-lg mb-1">Refogado de Couve com Alho</h3><p class="text-sm text-gray-600 mb-2">Clássico brasileiro com folhas da horta</p><span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">12 min</span></div></div></div></div>
+
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t py-2 z-50 hidden"><div class="flex justify-around max-w-lg mx-auto"><div onclick="showScreen('screen-dashboard')" class="nav-item active flex flex-col items-center text-xs"><i class="fas fa-home text-lg"></i><span>Home</span></div><div onclick="showScreen('screen-catalog')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-leaf text-lg"></i><span>Catálogo</span></div><div onclick="showScreen('screen-mygarden')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-seedling text-lg"></i><span>Horta</span></div><div onclick="showScreen('screen-livro')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-book text-lg"></i><span>Livro</span></div></div></nav>
+
+<script>
+let plantas=[],minhaHorta=JSON.parse(localStorage.getItem('minhaHorta')||'[]'),userXP=+localStorage.getItem('userXP')||0,userCoins=+localStorage.getItem('userCoins')||0,userCO2=+localStorage.getItem('userCO2')||0;
+function showScreen(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el)el.classList.add('active');var nav=document.getElementById('bottom-nav');var mains=['screen-dashboard','screen-catalog','screen-mygarden','screen-planner','screen-livro','screen-saberes','screen-receitas'];if(nav){if(mains.indexOf(id)!==-1){nav.classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});var map={'screen-dashboard':0,'screen-catalog':1,'screen-mygarden':2,'screen-livro':3};var items=document.querySelectorAll('.nav-item');if(map[id]!==undefined&&items[map[id]])items[map[id]].classList.add('active')}else nav.classList.add('hidden')}if(id==='screen-catalog')renderPlants();if(id==='screen-mygarden')renderMyHorta();if(id==='screen-dashboard')updateDash()}
+function finishRegistration(){var n=(document.getElementById('user-name').value||'Guardião').trim();localStorage.setItem('hortaHeroUser',JSON.stringify({name:n}));document.getElementById('display-name').textContent=n;showScreen('screen-dashboard');updateBiodynamic();updateDash()}
+function updateDash(){document.getElementById('stat-coins').textContent=userCoins;document.getElementById('stat-co2').textContent=userCO2.toFixed(1);document.getElementById('stat-plants').textContent=minhaHorta.length}
+function updateBiodynamic(){var d=new Date();document.getElementById('data-biodinamica').textContent=d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});var phases=[{e:'🌑',n:'Nova',t:'Ideal para raízes'},{e:'🌓',n:'Crescente',t:'Bom para folhas'},{e:'🌕',n:'Cheia',t:'Dia de frutos'},{e:'🌗',n:'Minguante',t:'Bom para flores'}];var p=phases[d.getDate()%4];document.getElementById('lua-desenho').textContent=p.e;document.getElementById('fase-lunar').textContent=p.n;document.getElementById('dica-biodinamica').textContent=p.t}
+async function loadPlants(){try{var r=await fetch('plantas.json');var d=await r.json();plantas=d.plantas||d||[]}catch(e){plantas=[{id:1,nome:'Tomate',tipo:'Fruto'},{id:2,nome:'Alface',tipo:'Folha'},{id:3,nome:'Cenoura',tipo:'Raiz'},{id:4,nome:'Manjericão',tipo:'Folha'},{id:5,nome:'Morango',tipo:'Fruto'},{id:6,nome:'Couve',tipo:'Folha'},{id:7,nome:'Hortelã',tipo:'Folha'},{id:8,nome:'Beterraba',tipo:'Raiz'}]}renderPlants()}
+function renderPlants(f){var list=document.getElementById('plant-list');if(!list)return;list.innerHTML='';(f||plantas).forEach(function(p){var em=p.tipo==='Fruto'?'🍅':p.tipo==='Raiz'?'🥕':'🥬';list.innerHTML+='<div class="bg-white rounded-2xl overflow-hidden premium-shadow"><div class="h-20 bg-emerald-50 flex items-center justify-center text-3xl">'+em+'</div><div class="p-3"><h3 class="font-bold text-sm">'+p.nome+'</h3><p class="text-xs text-gray-500">'+(p.tipo||'')+'</p><button onclick="addToHorta('+p.id+')" class="w-full mt-2 py-1.5 bg-emerald-700 text-white rounded-lg text-xs">+ Adicionar</button></div></div>'})}
+function filterPlants(){var t=(document.getElementById('search-plants').value||'').toLowerCase();renderPlants(plantas.filter(function(p){return p.nome.toLowerCase().indexOf(t)!==-1}))}
+function addToHorta(id){var p=plantas.find(function(x){return x.id===id});if(!p)return;minhaHorta.push(Object.assign({},p,{progresso:20}));localStorage.setItem('minhaHorta',JSON.stringify(minhaHorta));userXP+=10;userCoins+=5;userCO2+=0.3;localStorage.setItem('userXP',userXP);localStorage.setItem('userCoins',userCoins);localStorage.setItem('userCO2',userCO2);alert('🌱 '+p.nome+' adicionada! +10 XP');updateDash()}
+function renderMyHorta(){var list=document.getElementById('my-garden-list');if(!list)return;if(!minhaHorta.length){list.innerHTML='<div class="text-center py-12 text-gray-400"><div class="text-5xl mb-2">🌱</div><p>Horta vazia</p><button onclick="showScreen(\'screen-catalog\')" class="mt-3 btn-primary px-5 py-2 rounded-xl text-sm">Ir ao Catálogo</button></div>';return}list.innerHTML=minhaHorta.map(function(p,i){return '<div class="bg-white rounded-2xl p-4 premium-shadow flex gap-3 items-center mb-3"><div class="text-3xl">🌱</div><div class="flex-1"><h3 class="font-bold">'+p.nome+'</h3><p class="text-xs text-gray-500">'+(p.progresso||20)+'%</p></div><button onclick="removePlant('+i+')" class="text-red-400"><i class="fas fa-trash"></i></button></div>'}).join('')}
+function removePlant(i){minhaHorta.splice(i,1);localStorage.setItem('minhaHorta',JSON.stringify(minhaHorta));renderMyHorta();updateDash()}
+function generatePlan(){var s=document.getElementById('horta-size').value||10;var c=document.getElementById('climate-select').value;var r=plantas.slice(0,5).map(function(p){return p.nome}).join(', ')||'Tomate, Alface, Cenoura';document.getElementById('plan-result').innerHTML='<div class="bg-emerald-50 p-4 rounded-xl mt-3"><p><b>Área:</b> '+s+'m²</p><p><b>Clima:</b> '+c+'</p><p class="mt-2"><b>Sugestão:</b> '+r+'</p></div>'}
+window.addEventListener('DOMContentLoaded',function(){loadPlants();updateBiodynamic();var u=localStorage.getItem('hortaHeroUser');if(u){try{var d=JSON.parse(u);document.getElementById('display-name').textContent=d.name||'Guardião';showScreen('screen-dashboard');updateDash()}catch(e){}}});
+</script>
+</body>
+</html>
