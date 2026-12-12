@@ -1,1 +1,172 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Horta Hero 5.1</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F8FAF7;margin:0;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.screen{display:none!important;min-height:100vh;padding-bottom:100px}
+.screen.active{display:block!important}
+.btn-primary{background:linear-gradient(135deg,#2D5A27,#4A7C44);color:#fff;border:none;cursor:pointer}
+.btn-primary:active{transform:scale(.97)}
+.premium-shadow{box-shadow:0 8px 24px rgba(45,90,39,.1)}
+.nav-item{color:#9CA3AF}.nav-item.active{color:#2D5A27}
+.card-gradient{background:linear-gradient(135deg,#2D5A27,#4A7C44)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;margin:2px;background:#dcfce7;color:#166534}
+.aula-p{margin-bottom:.75rem;line-height:1.6}.aula-p strong{color:#2D5A27}
+.tab-btn{flex:1;padding:.5rem;text-align:center;font-size:.8rem;font-weight:600;color:#9CA3AF;border-bottom:2px solid transparent}
+.tab-btn.active{color:#2D5A27;border-bottom-color:#2D5A27}
+.badge{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700}
+.badge-ativo{background:#dcfce7;color:#166534}
+.badge-colhido{background:#dbeafe;color:#1e40af}
+.badge-encerrado{background:#f3f4f6;color:#6b7280}
+</style>
+</head>
+<body>
+<div id="screen-splash" class="screen active"><div class="flex flex-col items-center justify-center min-h-screen bg-white p-8 text-center"><img src="https://cdn-icons-png.flaticon.com/512/628/628283.png" class="w-28 h-28 mb-6" alt="Logo"><h1 class="text-4xl font-extrabold text-[#2D5A27] mb-2">Horta Hero</h1><p class="text-gray-500 mb-10">Cada semente muda o futuro.</p><button onclick="showScreen('screen-onboarding')" class="btn-primary w-full max-w-sm py-4 rounded-2xl font-bold text-lg premium-shadow">Começar</button></div></div>
+<div id="screen-onboarding" class="screen"><div class="flex flex-col min-h-screen bg-white p-8"><div class="flex-1 flex flex-col items-center justify-center text-center"><img src="https://img.icons8.com/color/480/hand-planting.png" class="w-52 h-52 mb-6" alt="Plante"><h2 class="text-3xl font-bold mb-3">Plante alimentos</h2><p class="text-gray-500 px-4">Ganhe AgriEcoCoins e transforme sua realidade local.</p></div><button onclick="showScreen('screen-cadastro')" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg premium-shadow">Próximo</button></div></div>
+<div id="screen-cadastro" class="screen"><div class="p-6"><div class="flex items-center mb-6"><button onclick="showScreen('screen-onboarding')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Criar Conta</h2></div><input id="user-name" type="text" placeholder="Seu nome" class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none"><button onclick="finishRegistration()" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg">Cadastrar</button></div></div>
+<div id="screen-dashboard" class="screen"><div class="p-5"><p class="text-gray-500 text-sm">Olá, <span id="display-name">Guardião</span>!</p><h2 class="text-2xl font-extrabold text-emerald-800 mb-5">Horta Hero</h2>
+<div class="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-3xl mb-4 border border-amber-200 premium-shadow"><div class="flex justify-between items-start mb-2"><div><p class="text-[10px] font-bold text-amber-800 uppercase">Guia Biodinâmico</p><p class="font-bold text-amber-900" id="data-biodinamica">Hoje</p></div><div class="text-center"><div class="text-4xl" id="lua-desenho">🌙</div><p class="text-xs font-bold text-amber-700" id="fase-lunar">Lua</p></div></div><div class="bg-white/70 p-3 rounded-2xl"><p class="text-sm text-amber-900" id="dica-biodinamica">Carregando...</p></div></div>
+<div class="card-gradient p-5 rounded-3xl text-white mb-4 premium-shadow"><p class="text-sm opacity-80">CO₂ estimado</p><h1 class="text-3xl font-black"><span id="stat-co2">0.0</span> kg</h1></div>
+<div class="grid grid-cols-2 gap-3 mb-3">
+  <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">AgriEcoCoins</p><p class="font-bold text-xl" id="stat-coins">0</p></div>
+  <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Ativas</p><p class="font-bold text-xl" id="stat-plants">0</p></div>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-5">
+  <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Colhidas</p><p class="font-bold text-xl text-blue-700" id="stat-colhidas">0</p></div>
+  <div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Colheitas</p><p class="font-bold text-xl text-emerald-700" id="stat-n-colheitas">0</p></div>
+</div>
+<div id="dash-harvest-units" class="bg-white rounded-2xl p-3 premium-shadow mb-5 text-xs text-gray-600 hidden"></div>
+<div class="grid grid-cols-2 gap-3">
+<button onclick="showScreen('screen-catalog')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌿</div><h4 class="font-bold text-sm">Catálogo</h4></button>
+<button onclick="showScreen('screen-mygarden')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌱</div><h4 class="font-bold text-sm">Minha Horta</h4></button>
+<button onclick="showScreen('screen-planner')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📅</div><h4 class="font-bold text-sm">Planejador</h4></button>
+<button onclick="showScreen('screen-livro')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📖</div><h4 class="font-bold text-sm">Livro</h4></button>
+<button onclick="showScreen('screen-saberes')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🎓</div><h4 class="font-bold text-sm">Ensino</h4></button>
+<button onclick="showScreen('screen-receitas')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🍲</div><h4 class="font-bold text-sm">Receitas</h4></button>
+</div></div></div>
+<div id="screen-catalog" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Catálogo</h2></div><input id="search-plants" oninput="filterPlants()" placeholder="Buscar planta..." class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-4 outline-none"><div id="plant-list" class="grid grid-cols-2 gap-3"></div></div></div>
+<div id="screen-plant-detail" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-catalog')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold" id="detail-nome">Planta</h2></div><div class="bg-white rounded-3xl p-6 premium-shadow text-center mb-4"><div class="text-7xl mb-3" id="detail-emoji">🌱</div><p class="text-sm text-gray-500" id="detail-tipo">Tipo</p><p class="text-gray-700 mt-2 text-sm" id="detail-desc"></p></div><div class="space-y-3"><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-emerald-700 uppercase mb-1">📅 Época</p><p class="font-medium" id="detail-plantio">-</p></div><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-amber-700 uppercase mb-1">🌍 Região</p><p class="font-medium text-sm" id="detail-regiao">-</p></div><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-blue-700 uppercase mb-1">🤝 Consórcio</p><div id="detail-consorcio" class="flex flex-wrap gap-1 mt-1"></div></div><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-purple-700 uppercase mb-1">🌿 Dicas</p><p class="text-sm text-gray-700" id="detail-dicas">-</p></div><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-orange-700 uppercase mb-1">🌕 Biodinâmica</p><p class="text-sm text-gray-700" id="detail-biodinamica">-</p></div><div class="bg-white rounded-2xl p-4 premium-shadow"><p class="text-xs font-bold text-teal-700 uppercase mb-1">⏱️ Colheita</p><p class="font-medium" id="detail-colheita">-</p></div></div>
+<div class="bg-white rounded-2xl p-4 premium-shadow mt-4 space-y-2"><p class="text-xs font-bold text-emerald-700 uppercase">📅 Datas</p><label class="text-xs text-gray-500">Data do plantio</label><input type="date" id="add-data-plantio" class="w-full p-3 rounded-xl bg-gray-50 border-0"><label class="text-xs text-gray-500">Ciclo (dias)</label><input type="number" id="add-ciclo-dias" class="w-full p-3 rounded-xl bg-gray-50 border-0" value="60"><label class="flex items-center gap-2 text-sm mt-1"><input type="checkbox" id="add-ja-adulta" class="w-4 h-4"> Já adulta / em produção</label><div id="add-colheita-wrap" class="hidden"><label class="text-xs text-gray-500">Próxima colheita</label><input type="date" id="add-data-colheita" class="w-full p-3 rounded-xl bg-gray-50 border-0"></div></div>
+<button id="detail-add-btn" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg mt-4 premium-shadow">+ Adicionar à Minha Horta</button></div></div>
+<div id="screen-mygarden" class="screen"><div class="p-5">
+<div class="flex items-center mb-3"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Minha Horta</h2></div>
+<div class="flex bg-white rounded-xl premium-shadow mb-4 overflow-hidden">
+  <button class="tab-btn active" id="tab-ativos" onclick="setGardenTab('ativos')">Ativos</button>
+  <button class="tab-btn" id="tab-arquivo" onclick="setGardenTab('arquivo')">Arquivo</button>
+  <button class="tab-btn" id="tab-historico" onclick="setGardenTab('historico')">Histórico</button>
+</div>
+<div id="my-garden-list"></div>
+</div></div>
+<div id="modal-colheita" class="fixed inset-0 bg-black/40 z-[100] hidden items-end justify-center" style="display:none">
+  <div class="bg-white rounded-t-3xl p-5 w-full max-w-lg">
+    <h3 class="text-lg font-bold mb-1">Registrar colheita</h3>
+    <p class="text-sm text-gray-500 mb-4" id="colheita-nome">—</p>
+    <label class="text-xs text-gray-500">Data</label>
+    <input type="date" id="colheita-data" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-3">
+    <label class="text-xs text-gray-500">Quantidade</label>
+    <input type="number" id="colheita-qtd" min="0" step="0.1" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-3" placeholder="Ex: 2">
+    <label class="text-xs text-gray-500">Unidade</label>
+    <select id="colheita-un" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-3">
+      <option value="unidades">unidades</option>
+      <option value="g">gramas (g)</option>
+      <option value="kg">quilos (kg)</option>
+      <option value="macos">maços</option>
+    </select>
+    <label class="text-xs text-gray-500">Observações (opcional)</label>
+    <textarea id="colheita-obs" rows="2" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-4" placeholder="Opcional"></textarea>
+    <div class="flex gap-2">
+      <button onclick="closeColheitaModal()" class="flex-1 py-3 rounded-xl bg-gray-100 font-bold">Cancelar</button>
+      <button onclick="confirmColheita()" class="flex-1 py-3 rounded-xl btn-primary font-bold">Salvar</button>
+    </div>
+  </div>
+</div>
+<div id="modal-manut" class="fixed inset-0 bg-black/40 z-[100] hidden" style="display:none">
+  <div class="bg-white rounded-t-3xl p-5 w-full max-w-lg absolute bottom-0 left-0 right-0 mx-auto">
+    <h3 class="text-lg font-bold mb-1">Registrar cuidado</h3>
+    <p class="text-sm text-gray-500 mb-4" id="manut-nome">—</p>
+    <label class="text-xs text-gray-500">Tipo</label>
+    <select id="manut-tipo" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-3">
+      <option value="rega">Rega</option>
+      <option value="adubo">Adubação</option>
+      <option value="poda">Poda</option>
+      <option value="capina">Capina</option>
+      <option value="outro">Outro</option>
+    </select>
+    <label class="text-xs text-gray-500">Observações (opcional)</label>
+    <textarea id="manut-obs" rows="2" class="w-full p-3 rounded-xl bg-gray-50 border-0 mb-4"></textarea>
+    <div class="flex gap-2">
+      <button onclick="closeManutModal()" class="flex-1 py-3 rounded-xl bg-gray-100 font-bold">Cancelar</button>
+      <button onclick="confirmManut()" class="flex-1 py-3 rounded-xl btn-primary font-bold">Salvar</button>
+    </div>
+  </div>
+</div>
+<div id="screen-planner" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Planejador</h2></div>
+<div class="bg-white rounded-3xl p-5 premium-shadow space-y-3 mb-4">
+  <div><label class="text-xs text-gray-500">Área disponível (m²)</label><input id="horta-size" type="number" min="0.5" step="0.5" value="10" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1"></div>
+  <div><label class="text-xs text-gray-500">Tipo de espaço</label>
+    <select id="space-type" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="canteiro">Canteiro</option>
+      <option value="vaso">Vaso</option>
+      <option value="jardineira">Jardineira</option>
+      <option value="compartilhada">Área compartilhada</option>
+    </select>
+  </div>
+  <div><label class="text-xs text-gray-500">Região / clima</label>
+    <select id="climate-select" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="subtropical">Subtropical (SC / Sul)</option>
+      <option value="tropical">Tropical</option>
+      <option value="temperado">Temperado</option>
+    </select>
+  </div>
+  <div><label class="text-xs text-gray-500">Incidência de sol</label>
+    <select id="sun-select" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="pleno">Sol pleno (6h+)</option>
+      <option value="meia">Meia-sombra</option>
+      <option value="sombra">Sombra</option>
+    </select>
+  </div>
+  <div><label class="text-xs text-gray-500">Disponibilidade de água</label>
+    <select id="water-select" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="boa">Boa (rega regular)</option>
+      <option value="media">Média</option>
+      <option value="pouca">Pouca / restrita</option>
+    </select>
+  </div>
+  <div><label class="text-xs text-gray-500">Mês de plantio pretendido</label>
+    <select id="month-select" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option>
+      <option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option>
+      <option value="6">Julho</option><option value="7">Agosto</option><option value="8" selected>Setembro</option>
+      <option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+    </select>
+  </div>
+  <div><label class="text-xs text-gray-500">Modo (preparação futura escola)</label>
+    <select id="plan-mode" class="w-full p-3 rounded-xl bg-gray-50 border-0 mt-1">
+      <option value="individual">Horta individual</option>
+      <option value="turma">Horta de turma</option>
+      <option value="escolar">Horta escolar coletiva</option>
+    </select>
+  </div>
+  <div>
+    <label class="text-xs text-gray-500">Plantas desejadas (opcional)</label>
+    <div id="plan-plant-checks" class="mt-2 grid grid-cols-2 gap-2 text-sm"></div>
+  </div>
+  <button onclick="generatePlan()" class="btn-primary w-full py-3 rounded-xl font-bold">Gerar Plano</button>
+  <p class="text-[10px] text-gray-400 leading-relaxed">Recomendações aproximadas com base no catálogo e práticas comuns de hortas domésticas no Brasil. Ajuste ao solo e microclima local.</p>
+</div>
+<div id="plan-result"></div>
+</div></div>
+<div id="screen-livro" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">📖 Livro</h2></div><div class="bg-white rounded-3xl p-5 premium-shadow space-y-3 text-sm"><h3 class="font-bold text-emerald-800">Cap. 1 — A Semente</h3><p>Toda transformação começa com uma semente.</p><h3 class="font-bold text-emerald-800">Cap. 2 — Solo Vivo</h3><p>Cubra o solo e use compostagem.</p><h3 class="font-bold text-emerald-800">Cap. 3 — Consórcios</h3><p>Tomate + manjericão, alface + cenoura.</p></div></div></div>
+<div id="screen-saberes" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🎓 Ensino</h2></div><div class="space-y-3"><div onclick="openAula(0)" class="bg-white rounded-2xl p-4 premium-shadow flex gap-3"><div class="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">🌍</div><div class="flex-1"><h3 class="font-bold">Solo Vivo</h3></div></div><div onclick="openAula(1)" class="bg-white rounded-2xl p-4 premium-shadow flex gap-3"><div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center text-2xl">🌙</div><div class="flex-1"><h3 class="font-bold">Biodinâmica</h3></div></div><div onclick="openAula(2)" class="bg-white rounded-2xl p-4 premium-shadow flex gap-3"><div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl">🤝</div><div class="flex-1"><h3 class="font-bold">Consórcios</h3></div></div><div onclick="openAula(3)" class="bg-white rounded-2xl p-4 premium-shadow flex gap-3"><div class="w-12 h-12 rounded-xl bg-teal-100 flex items-center justify-center text-2xl">🏘️</div><div class="flex-1"><h3 class="font-bold">Horta Comunitária</h3></div></div></div></div></div>
+<div id="screen-aula" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-saberes')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold" id="aula-titulo">Aula</h2></div><div class="bg-white rounded-3xl p-5 premium-shadow"><div class="text-5xl text-center mb-4" id="aula-emoji">🌱</div><div id="aula-conteudo" class="text-sm text-gray-700"></div></div></div></div>
+<div id="screen-receitas" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🍲 Receitas</h2></div><div class="bg-white rounded-2xl p-4 premium-shadow"><h3 class="font-bold">Salada Viva</h3><p class="text-xs text-gray-500">Alface + tomate</p></div></div></div>
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t py-2 z-50 hidden"><div class="flex justify-around max-w-lg mx-auto"><div onclick="showScreen('screen-dashboard')" class="nav-item active flex flex-col items-center text-xs"><i class="fas fa-home text-lg"></i><span>Home</span></div><div onclick="showScreen('screen-catalog')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-leaf text-lg"></i><span>Catálogo</span></div><div onclick="showScreen('screen-mygarden')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-seedling text-lg"></i><span>Horta</span></div><div onclick="showScreen('screen-saberes')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-graduation-cap text-lg"></i><span>Ensino</span></div></div></nav>
+<script src="app.js"></script>
+</body>
+</html>
