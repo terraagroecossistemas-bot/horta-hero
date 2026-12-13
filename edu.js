@@ -5,7 +5,10 @@ var _aulaAtual = null;
 var _projetoAtualId = null;
 
 function eduEnsure() {
-  syncGlobalsFromDB();
+  if (typeof syncGlobalsFromDB === 'function') syncGlobalsFromDB();
+  if (typeof HH === 'undefined' || !HH) {
+    try { HH = (typeof hhLoadDB === 'function') ? hhLoadDB() : {}; } catch (e) { HH = {}; }
+  }
   HH.edu = HH.edu || {};
   if (!HH.edu.institution) HH.edu.institution = { nome: null, cidade: null, professor: null, updatedAt: null };
   if (!Array.isArray(HH.edu.turmas)) HH.edu.turmas = [];
@@ -15,6 +18,12 @@ function eduEnsure() {
   if (!HH.edu.missoes) HH.edu.missoes = {};
   if (!HH.edu.meta) HH.edu.meta = { demoHermon: false };
   return HH.edu;
+}
+
+function eduEsc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+    .replace(/"/g, '"').replace(/'/g, '&#39;');
 }
 
 function eduSave() {
@@ -52,14 +61,20 @@ showScreen = function (id) {
 
 function saveInstituicao() {
   var edu = eduEnsure();
-  edu.institution.nome = (document.getElementById('edu-inst-nome').value || '').trim();
-  edu.institution.cidade = (document.getElementById('edu-inst-cidade').value || '').trim();
-  edu.institution.professor = (document.getElementById('edu-prof-nome').value || '').trim();
+  var elN = document.getElementById('edu-inst-nome');
+  var elC = document.getElementById('edu-inst-cidade');
+  var elP = document.getElementById('edu-prof-nome');
+  var elS = document.getElementById('edu-inst-status');
+  edu.institution.nome = (elN && elN.value || '').trim();
+  edu.institution.cidade = (elC && elC.value || '').trim();
+  edu.institution.professor = (elP && elP.value || '').trim();
   edu.institution.updatedAt = new Date().toISOString();
   eduSave();
-  document.getElementById('edu-inst-status').textContent = edu.institution.nome
-    ? 'Salvo: ' + edu.institution.nome + (edu.institution.cidade ? ' · ' + edu.institution.cidade : '')
-    : 'Preencha ao menos o nome da instituição.';
+  if (elS) {
+    elS.textContent = edu.institution.nome
+      ? 'Salvo: ' + edu.institution.nome + (edu.institution.cidade ? ' · ' + edu.institution.cidade : '')
+      : 'Preencha ao menos o nome da instituição.';
+  }
   renderPainelProfessor();
 }
 
@@ -116,7 +131,7 @@ function renderPainelProfessor() {
   var sel = document.getElementById('edu-proj-turma');
   if (sel) {
     sel.innerHTML = edu.turmas.length
-      ? edu.turmas.map(function (t) { return '<option value="' + t.id + '">' + t.codigo + ' — ' + t.nome + '</option>'; }).join('')
+      ? edu.turmas.map(function (t) { return '<option value="' + t.id + '">' + eduEsc(t.codigo) + ' — ' + eduEsc(t.nome) + '</option>'; }).join('')
       : '<option value="">Crie uma turma primeiro</option>';
   }
 
@@ -129,9 +144,9 @@ function renderPainelProfessor() {
   box.innerHTML = edu.turmas.map(function (t) {
     var projs = edu.projetos.filter(function (x) { return x.turmaId === t.id; });
     var plist = projs.map(function (pr) {
-      return '<button onclick="openProjeto(\'' + pr.id + '\')" class="text-left w-full mt-1 px-3 py-2 rounded-lg bg-emerald-50 text-sm font-semibold text-emerald-800">' + pr.nome + '</button>';
+      return '<button onclick="openProjeto(\'' + pr.id + '\')" class="text-left w-full mt-1 min-h-[44px] px-3 py-3 rounded-xl bg-emerald-50 text-sm font-semibold text-emerald-800">' + eduEsc(pr.nome) + '</button>';
     }).join('') || '<p class="text-xs text-gray-400 mt-1">Sem projetos</p>';
-    return '<div class="bg-white rounded-2xl p-4 premium-shadow"><div class="font-bold">' + t.nome + ' <span class="text-xs text-gray-400">(' + t.codigo + ')</span></div>' + plist + '</div>';
+    return '<div class="bg-white rounded-2xl p-4 premium-shadow"><div class="font-bold">' + eduEsc(t.nome) + ' <span class="text-xs text-gray-400">(' + eduEsc(t.codigo) + ')</span></div>' + plist + '</div>';
   }).join('');
 }
 
@@ -157,8 +172,8 @@ function renderProjetoEdu() {
   if (!box) return;
   box.innerHTML = atvs.length
     ? atvs.map(function (a) {
-        return '<div class="bg-white rounded-xl p-3 premium-shadow text-sm"><b>' + a.tipo + '</b> · ' + (a.data || '').slice(0, 10) +
-          '<p class="text-xs text-gray-600">' + (a.descricao || '') + (a.quantidade ? ' · ' + a.quantidade : '') + '</p></div>';
+        return '<div class="bg-white rounded-xl p-3 premium-shadow text-sm"><b>' + eduEsc(a.tipo) + '</b> · ' + eduEsc((a.data || '').slice(0, 10)) +
+          '<p class="text-xs text-gray-600">' + eduEsc(a.descricao || '') + (a.quantidade ? ' · ' + eduEsc(a.quantidade) : '') + '</p></div>';
       }).join('')
     : '<p class="text-sm text-gray-400">Nenhuma atividade coletiva ainda.</p>';
 }
@@ -197,7 +212,13 @@ function vincularPlantioAoProjeto() {
   if (!ativos.length) { alert('Não há plantios ativos em Minha Horta.'); return; }
   var nomes = ativos.slice(0, 8).map(function (p) { return p.nome; }).join(', ');
   if (!confirm('Vincular ' + ativos.length + ' plantio(s) ativo(s) ao projeto?\n' + nomes)) return;
+  var existentes = {};
+  (edu.atividades || []).forEach(function (a) {
+    if (a.projetoId === _projetoAtualId && a.plantingUid) existentes[a.plantingUid] = true;
+  });
+  var novos = 0;
   ativos.forEach(function (p) {
+    if (!p.uid || existentes[p.uid]) return;
     edu.atividades.push({
       id: 'atv_' + Date.now() + '_' + p.uid,
       projetoId: _projetoAtualId,
@@ -207,11 +228,15 @@ function vincularPlantioAoProjeto() {
       escopo: 'coletivo',
       plantingUid: p.uid
     });
+    existentes[p.uid] = true;
+    novos++;
   });
-  edu.missoes['miss_plantar'] = { done: true, at: new Date().toISOString(), evidencia: 'vínculo Minha Horta' };
+  if (novos > 0) {
+    edu.missoes['miss_plantar'] = { done: true, at: new Date().toISOString(), evidencia: 'vínculo Minha Horta' };
+  }
   eduSave();
   renderProjetoEdu();
-  alert('Plantios vinculados ao projeto coletivo.');
+  alert(novos ? (novos + ' plantio(s) vinculado(s) ao projeto coletivo.') : 'Nenhum plantio novo para vincular (já vinculados).');
 }
 
 function renderSalaRaiz() {
@@ -228,7 +253,7 @@ function renderSalaRaiz() {
     html += '<p class="text-xs text-gray-500 mb-2">' + (m.objetivos || []).join(' · ') + '</p>';
     (m.aulas || []).forEach(function (a) {
       var done = eduEnsure().aulasFeitas[a.id];
-      html += '<button onclick="openSalaAula(\'' + m.id + '\',\'' + a.id + '\')" class="w-full text-left px-3 py-2 rounded-lg mb-1 ' +
+      html += '<button onclick="openSalaAula(\'' + m.id + '\',\'' + a.id + '\')" class="w-full text-left min-h-[44px] px-3 py-3 rounded-xl mb-1 ' +
         (done ? 'bg-emerald-50' : 'bg-gray-50') + ' text-sm"><b>' + a.titulo + '</b>' + (done ? ' ✓' : '') + '</button>';
     });
     html += '</div>';
@@ -236,7 +261,7 @@ function renderSalaRaiz() {
   html += '<div class="bg-white rounded-2xl p-4 premium-shadow"><div class="font-bold text-lg mb-2">📚 Pensadores e conhecimentos</div>';
   (EDU_CONTENT.pensadores || []).forEach(function (pe) {
     var done = eduEnsure().aulasFeitas[pe.id];
-    html += '<button onclick="openPensador(\'' + pe.id + '\')" class="w-full text-left px-3 py-2 rounded-lg mb-1 ' +
+    html += '<button onclick="openPensador(\'' + pe.id + '\')" class="w-full text-left min-h-[44px] px-3 py-3 rounded-xl mb-1 ' +
       (done ? 'bg-emerald-50' : 'bg-gray-50') + ' text-sm">' + pe.emoji + ' <b>' + pe.nome + '</b>' + (done ? ' ✓' : '') + '</button>';
   });
   html += '</div>';
@@ -305,8 +330,8 @@ function renderMissoesEdu() {
       (done ? ' <span class="text-emerald-600 text-xs">Concluída</span>' : '') +
       '</div></div><p class="text-xs text-gray-600 mt-1">' + m.objetivo + '</p>' +
       '<p class="text-[10px] text-gray-400">Critério: ' + m.criterio + '</p>' +
-      (done ? '<p class="text-[10px] text-emerald-700 mt-1">Evidência: ' + (st.evidencia || '') + '</p>' :
-        '<button onclick="concluirMissaoManual(\'' + m.id + '\')" class="mt-2 text-xs px-3 py-2 rounded-lg bg-gray-50 font-semibold">Concluir com evidência real</button>') +
+      (done ? '<p class="text-[10px] text-emerald-700 mt-1">Evidência: ' + eduEsc(st.evidencia || '') + '</p>' :
+        '<button onclick="concluirMissaoManual(\'' + m.id + '\')" class="mt-2 w-full min-h-[44px] text-sm px-3 py-3 rounded-xl bg-emerald-50 text-emerald-800 font-semibold">Concluir com evidência real</button>') +
       '</div>';
   }).join('');
 }
@@ -330,8 +355,8 @@ function renderRelatorioEdu() {
   var missN = Object.keys(edu.missoes || {}).filter(function (k) { return edu.missoes[k] && edu.missoes[k].done; }).length;
   var atvN = (edu.atividades || []).length;
   box.innerHTML =
-    '<p><b>Instituição:</b> ' + (edu.institution.nome || '—') + '</p>' +
-    '<p><b>Professor(a):</b> ' + (edu.institution.professor || '—') + '</p>' +
+    '<p><b>Instituição:</b> ' + eduEsc(edu.institution.nome || '—') + '</p>' +
+    '<p><b>Professor(a):</b> ' + eduEsc(edu.institution.professor || '—') + '</p>' +
     '<p><b>Turmas:</b> ' + edu.turmas.length + ' · <b>Projetos:</b> ' + edu.projetos.length + '</p>' +
     '<p><b>Atividades coletivas:</b> ' + atvN + '</p>' +
     '<p><b>Aulas Sala Raiz estudadas:</b> ' + aulasN + '</p>' +
