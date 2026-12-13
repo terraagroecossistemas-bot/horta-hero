@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horta-hero-v6';
+const CACHE_NAME = 'horta-hero-v7';
 const urlsToCache = [
   '/',
   '/index.html',
