@@ -5,9 +5,17 @@ var _aulaAtual = null;
 var _projetoAtualId = null;
 
 function eduEnsure() {
-  if (typeof syncGlobalsFromDB === 'function') syncGlobalsFromDB();
+  /* Estado canônico em escrita: objeto HH em memória.
+     Só carrega do disco se HH ainda não existir (boot / aba nova).
+     NÃO chamar syncGlobalsFromDB aqui — isso sobrescrevia HH.edu antes do save. */
   if (typeof HH === 'undefined' || !HH) {
-    try { HH = (typeof hhLoadDB === 'function') ? hhLoadDB() : {}; } catch (e) { HH = {}; }
+    if (typeof syncGlobalsFromDB === 'function') {
+      syncGlobalsFromDB();
+    } else if (typeof hhLoadDB === 'function') {
+      try { HH = hhLoadDB(); } catch (e) { HH = {}; }
+    } else {
+      HH = {};
+    }
   }
   HH.edu = HH.edu || {};
   if (!HH.edu.institution) HH.edu.institution = { nome: null, cidade: null, professor: null, updatedAt: null };
@@ -22,12 +30,31 @@ function eduEnsure() {
 
 function eduEsc(s) {
   return String(s == null ? '' : s)
-    .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-    .replace(/"/g, '"').replace(/'/g, '&#39;');
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function eduSave() {
-  eduEnsure();
+  /* Grava HH atual em memória. Não recarregar do localStorage antes do save. */
+  if (typeof HH === 'undefined' || !HH) {
+    if (typeof syncGlobalsFromDB === 'function') syncGlobalsFromDB();
+    else if (typeof hhLoadDB === 'function') {
+      try { HH = hhLoadDB(); } catch (e) { HH = {}; }
+    } else {
+      HH = {};
+    }
+  }
+  HH.edu = HH.edu || {};
+  if (!HH.edu.institution) HH.edu.institution = { nome: null, cidade: null, professor: null, updatedAt: null };
+  if (!Array.isArray(HH.edu.turmas)) HH.edu.turmas = [];
+  if (!Array.isArray(HH.edu.projetos)) HH.edu.projetos = [];
+  if (!Array.isArray(HH.edu.atividades)) HH.edu.atividades = [];
+  if (!HH.edu.aulasFeitas) HH.edu.aulasFeitas = {};
+  if (!HH.edu.missoes) HH.edu.missoes = {};
+  if (!HH.edu.meta) HH.edu.meta = { demoHermon: false };
   HH.meta = HH.meta || {};
   HH.meta.lastSavedAt = new Date().toISOString();
   hhSaveDB(HH);
