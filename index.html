@@ -1,1 +1,15 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="pt-BR"><!-- HOTFIX restore base 3b67099 - full 8.2A package pending -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Horta Hero 5.1.7</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{font-family:system-ui,sans-serif;background:#F8FAF7;margin:0}.screen{display:none!important;min-height:100vh;padding:1rem}.screen.active{display:block!important}.btn-primary{background:linear-gradient(135deg,#2D5A27,#4A7C44);color:#fff;border:none;padding:12px 16px;border-radius:12px;font-weight:700;width:100%;cursor:pointer}</style></head>
+<body>
+<div id="screen-splash" class="screen active"><div style="text-align:center;padding:2rem"><h1 style="color:#2D5A27">Horta Hero</h1><p>Carregando aplicação…</p><button class="btn-primary" onclick="location.reload()">Recarregar</button><p style="font-size:12px;color:#666;margin-top:1rem">Manutenção rápida em andamento. Seus dados locais no aparelho não são apagados por esta atualização.</p></div></div>
+<script src="app.js"></script>
+<script src="edu.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body></html>
