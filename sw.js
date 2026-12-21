@@ -1,10 +1,9 @@
-const CACHE_NAME = 'horta-hero-v9';
+const CACHE_NAME = 'horta-hero-v8';
 const urlsToCache = [
   '/',
   '/index.html',
   '/app.js',
   '/edu.js',
-  '/backup.js',
   '/plantas.json',
   '/edu.json',
   '/manifest.json'
