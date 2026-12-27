@@ -6,33 +6,47 @@
 <title>Horta Hero 5.1.7</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#F8FAF7;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;color:#2D5A27}
-.box{text-align:center;padding:2rem}
+.box{text-align:center;padding:2rem;max-width:20rem}
 </style>
 </head>
 <body>
 <div class="box" id="boot">
   <p><strong>Horta Hero</strong></p>
-  <p>Carregando aplicação…</p>
+  <p id="msg">Carregando aplicação…</p>
 </div>
 <script>
 (function () {
-  var URL = "https://raw.githubusercontent.com/terraagroecossistemas-bot/horta-hero/3b67099f68c9cd231e435d30c8613c08034e4644/index.html";
-  fetch(URL, { cache: "no-store" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.text();
-    })
-    .then(function (html) {
-      document.open();
-      document.write(html);
-      document.close();
-    })
-    .catch(function (e) {
-      var el = document.getElementById("boot");
-      if (el) {
-        el.innerHTML = "<p><strong>Falha ao carregar</strong></p><p>" + String(e) + "</p><p>Tente recarregar a página.</p>";
-      }
-    });
+  var N = 5;
+  var parts = [];
+  var i = 0;
+  function fail(e) {
+    var el = document.getElementById("boot");
+    if (el) el.innerHTML = "<p><strong>Falha ao carregar</strong></p><p>" + String(e) + "</p><p>Limpe os dados do site no Chrome e abra de novo.</p>";
+  }
+  function next() {
+    if (i >= N) {
+      try {
+        document.open();
+        document.write(parts.join(""));
+        document.close();
+      } catch (e) { fail(e); }
+      return;
+    }
+    var msg = document.getElementById("msg");
+    if (msg) msg.textContent = "Carregando… (" + (i + 1) + "/" + N + ")";
+    fetch("/index.part" + i + ".txt?v=r2", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("parte " + i + " HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (t) {
+        parts[i] = t;
+        i += 1;
+        next();
+      })
+      .catch(fail);
+  }
+  next();
 })();
 </script>
 </body>
