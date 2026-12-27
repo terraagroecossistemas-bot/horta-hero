@@ -1,0 +1,23 @@
+<div class="flex bg-white rounded-xl premium-shadow mb-4 overflow-hidden"><button class="tab-btn active" id="tab-ativos" onclick="setGardenTab('ativos')">Ativos</button><button class="tab-btn" id="tab-arquivo" onclick="setGardenTab('arquivo')">Arquivo</button><button class="tab-btn" id="tab-historico" onclick="setGardenTab('historico')">Histórico</button></div>
+<div id="my-garden-list"></div></div></div>
+<div id="screen-planner" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Planejador</h2></div>
+<div class="bg-white rounded-3xl p-5 premium-shadow space-y-3 mb-4">
+<input id="horta-size" type="number" value="10" class="w-full p-3 rounded-xl bg-gray-50 border-0" placeholder="m²">
+<button onclick="generatePlan()" class="btn-primary w-full py-3 rounded-xl font-bold">Gerar Plano</button>
+</div><div id="plan-result"></div></div></div>
+<div id="screen-livro" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">📖 Livro</h2></div><div class="bg-white rounded-3xl p-5 premium-shadow space-y-3 text-sm"><h3 class="font-bold text-emerald-800">Cap. 1 — A Semente</h3><p>Toda transformação começa com uma semente.</p><h3 class="font-bold text-emerald-800">Cap. 2 — Solo Vivo</h3><p>Cubra o solo e use compostagem.</p></div></div></div>
+<div id="screen-saberes" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🎓 Ensino</h2></div></div></div>
+<div id="screen-receitas" class="screen"><div class="p-5"><div class="flex items-center mb-5"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">🍲 Receitas</h2></div></div></div>
+<div id="screen-plant-detail" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-catalog')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold" id="detail-nome">Planta</h2></div><div class="bg-white rounded-3xl p-6 premium-shadow text-center mb-4"><div class="text-7xl mb-3" id="detail-emoji">🌱</div><p class="text-sm text-gray-500" id="detail-tipo">Tipo</p><p class="text-gray-700 mt-2 text-sm" id="detail-desc"></p></div>
+<button id="detail-add-btn" class="btn-primary w-full py-4 rounded-2xl font-bold text-lg mt-4 premium-shadow">+ Adicionar à Minha Horta</button></div></div>
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t py-2 z-50 hidden"><div class="flex justify-around max-w-lg mx-auto"><div onclick="showScreen('screen-dashboard')" class="nav-item active flex flex-col items-center text-xs"><i class="fas fa-home text-lg"></i><span>Home</span></div><div onclick="showScreen('screen-catalog')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-leaf text-lg"></i><span>Catálogo</span></div><div onclick="showScreen('screen-mygarden')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-seedling text-lg"></i><span>Horta</span></div><div onclick="showScreen('screen-saberes')" class="nav-item flex flex-col items-center text-xs"><i class="fas fa-graduation-cap text-lg"></i><span>Ensino</span></div></div></nav>
+<script src="app.js"></script>
+<script src="edu.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body></html>
