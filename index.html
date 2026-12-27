@@ -34,7 +34,7 @@ body{font-family:system-ui,sans-serif;background:#F8FAF7;margin:0;display:flex;a
     }
     var msg = document.getElementById("msg");
     if (msg) msg.textContent = "Carregando… (" + (i + 1) + "/" + N + ")";
-    fetch("/index.part" + i + ".txt?v=r2", { cache: "no-store" })
+    fetch("/index.part" + i + ".txt?v=r3", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("parte " + i + " HTTP " + r.status);
         return r.text();
