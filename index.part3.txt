@@ -1,0 +1,34 @@
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-edu-prof')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold" id="edu-proj-titulo">Projeto</h2></div>
+<p id="edu-proj-meta" class="text-sm text-gray-500 mb-3"></p>
+<select id="edu-ativ-tipo" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base mb-2"><option value="plantio">Plantio</option><option value="cuidado">Cuidado</option><option value="observacao">Observação</option><option value="compostagem">Compostagem</option><option value="colheita">Colheita</option><option value="aula">Aula prática</option></select>
+<input id="edu-ativ-desc" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base mb-2" placeholder="Descrição (sem dados sensíveis)">
+<input id="edu-ativ-qtd" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base mb-2" placeholder="Qtd colheita (opcional)">
+<button onclick="registrarAtividadeColetiva()" class="btn-primary w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base">Registrar</button>
+<button onclick="vincularPlantioAoProjeto()" class="w-full mt-2 bg-white min-h-[48px] p-3 rounded-xl premium-shadow text-sm font-semibold">Vincular plantio da Minha Horta</button>
+<div id="edu-proj-atividades" class="space-y-2 mt-4"></div>
+</div></div>
+<div id="screen-sala-raiz" class="screen"><div class="p-5">
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-edu')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold">Sala Raiz</h2></div>
+<p class="text-xs text-gray-500 mb-3">Conteúdo com contraste reforçado para uso em campo.</p>
+<div id="sala-modulos" class="space-y-3 mb-4"></div>
+</div></div>
+<div id="screen-sala-aula" class="screen"><div class="p-5">
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-sala-raiz')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold" id="sala-aula-titulo">Aula</h2></div>
+<div class="bg-white rounded-3xl p-5 premium-shadow space-y-4 text-base leading-relaxed">
+<p id="sala-aula-texto" class="text-gray-800"></p>
+<p class="text-xs font-bold text-emerald-700 uppercase">Atividade</p><p id="sala-aula-ativ"></p>
+<p class="text-xs font-bold text-emerald-700 uppercase">Missão na horta</p><p id="sala-aula-missao"></p>
+<p class="text-xs font-bold text-emerald-700 uppercase">Reflexão</p><p id="sala-aula-ref"></p>
+<p class="text-xs text-gray-500" id="sala-aula-fontes"></p>
+<p class="text-xs text-gray-500" id="sala-aula-tipo"></p>
+<button onclick="marcarAulaConcluida()" class="btn-primary w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base mt-2">Marcar como estudada</button>
+</div></div></div>
+<div id="screen-edu-missoes" class="screen"><div class="p-5">
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-edu')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold">Missões educativas</h2></div>
+<div id="edu-missoes-list" class="space-y-2"></div>
+</div></div>
+<div id="screen-edu-relatorio" class="screen"><div class="p-5">
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-edu')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold">Relatório</h2></div>
+<div id="edu-relatorio" class="bg-white rounded-2xl p-4 premium-shadow text-sm space-y-2"></div>
+</div></div>
+<div id="screen-mygarden" class="screen"><div class="p-5"><div class="flex items-center mb-3"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Minha Horta</h2></div>
