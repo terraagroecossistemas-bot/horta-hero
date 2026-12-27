@@ -1,0 +1,37 @@
+<div id="screen-edu" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Horta EDU</h2></div>
+<div class="space-y-3">
+<button onclick="showScreen('screen-edu-prof')" class="w-full bg-white p-4 rounded-2xl premium-shadow text-left min-h-[56px]"><div class="font-bold">Painel do Professor</div><p class="text-xs text-gray-500">Instituição, turmas, projetos e registros coletivos</p></button>
+<button onclick="showScreen('screen-sala-raiz')" class="w-full bg-white p-4 rounded-2xl premium-shadow text-left min-h-[56px]"><div class="font-bold">Sala Raiz</div><p class="text-xs text-gray-500">Módulos, pensadores e atividades</p></button>
+<button onclick="showScreen('screen-edu-missoes')" class="w-full bg-white p-4 rounded-2xl premium-shadow text-left min-h-[56px]"><div class="font-bold">Missões educativas</div><p class="text-xs text-gray-500">Objetivos práticos com critérios claros</p></button>
+<button onclick="showScreen('screen-edu-relatorio')" class="w-full bg-white p-4 rounded-2xl premium-shadow text-left min-h-[56px]"><div class="font-bold">Relatório da turma</div><p class="text-xs text-gray-500">Progresso coletivo neste dispositivo</p></button>
+<button onclick="loadDemoHermon()" class="w-full bg-emerald-50 border border-emerald-100 p-4 rounded-2xl text-left min-h-[56px]"><div class="font-bold text-emerald-800">Demo Laguna/SC</div><p class="text-xs text-emerald-700">Proposta piloto Fundação Hermon (não é parceria confirmada)</p></button>
+</div>
+<p class="text-[10px] text-gray-400 mt-4">Privacidade: códigos/apelidos. Dados locais até backend institucional. Sem ranking público de menores.</p>
+</div></div>
+<div id="screen-edu-prof" class="screen"><div class="p-5">
+<div class="flex items-center mb-4"><button onclick="showScreen('screen-edu')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-xl font-bold">Painel do Professor</h2></div>
+<div class="bg-white rounded-2xl p-4 premium-shadow space-y-3 mb-4">
+<p class="text-xs font-bold text-emerald-700 uppercase">Instituição</p>
+<input id="edu-inst-nome" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Nome da escola / instituição">
+<input id="edu-inst-cidade" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Município (sem endereço preciso)">
+<input id="edu-prof-nome" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Professor(a) responsável">
+<button onclick="saveInstituicao()" class="btn-primary w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base">Salvar instituição</button>
+<p id="edu-inst-status" class="text-xs text-gray-500"></p>
+</div>
+<div class="bg-white rounded-2xl p-4 premium-shadow space-y-3 mb-4">
+<p class="text-xs font-bold text-emerald-700 uppercase">Nova turma</p>
+<input id="edu-turma-nome" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Ex.: 6º A">
+<input id="edu-turma-cod" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Código (opcional)">
+<button onclick="criarTurma()" class="btn-primary w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base">Criar turma</button>
+</div>
+<div class="bg-white rounded-2xl p-4 premium-shadow space-y-3 mb-4">
+<p class="text-xs font-bold text-emerald-700 uppercase">Novo projeto</p>
+<select id="edu-proj-turma" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base"></select>
+<input id="edu-proj-nome" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Nome do projeto">
+<input id="edu-proj-obj" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Objetivo pedagógico">
+<input id="edu-proj-espaco" class="w-full p-3.5 rounded-xl bg-gray-50 border-0 text-base" placeholder="Espaço (canteiro, vasos...)">
+<button onclick="criarProjeto()" class="btn-primary w-full min-h-[48px] py-3.5 rounded-xl font-bold text-base">Criar projeto</button>
+</div>
+<div id="edu-lista-turmas" class="space-y-2"></div>
+</div></div>
+<div id="screen-edu-projeto" class="screen"><div class="p-5">
