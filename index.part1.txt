@@ -1,0 +1,26 @@
+<div class="grid grid-cols-2 gap-3 mb-3"><div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">AgriEcoCoins</p><p class="font-bold text-xl" id="stat-coins">0</p></div><div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Ativas</p><p class="font-bold text-xl" id="stat-plants">0</p></div></div>
+<div class="grid grid-cols-2 gap-3 mb-5"><div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Colhidas</p><p class="font-bold text-xl text-blue-700" id="stat-colhidas">0</p></div><div class="bg-white p-4 rounded-2xl premium-shadow text-center"><p class="text-xs text-gray-500">Colheitas</p><p class="font-bold text-xl text-emerald-700" id="stat-n-colheitas">0</p></div></div>
+<div id="dash-harvest-units" class="bg-white rounded-2xl p-3 premium-shadow mb-5 text-xs text-gray-600 hidden"></div>
+<div class="grid grid-cols-2 gap-3">
+<button onclick="showScreen('screen-catalog')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌿</div><h4 class="font-bold text-sm">Catálogo</h4></button>
+<button onclick="showScreen('screen-mygarden')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🌱</div><h4 class="font-bold text-sm">Minha Horta</h4></button>
+<button onclick="showScreen('screen-planner')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📅</div><h4 class="font-bold text-sm">Planejador</h4></button>
+<button onclick="showScreen('screen-livro')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">📖</div><h4 class="font-bold text-sm">Livro</h4></button>
+<button onclick="showScreen('screen-saberes')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🎓</div><h4 class="font-bold text-sm">Ensino</h4></button>
+<button onclick="showScreen('screen-receitas')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🍲</div><h4 class="font-bold text-sm">Receitas</h4></button>
+<button onclick="showScreen('screen-edu')" class="bg-white p-4 rounded-3xl premium-shadow text-left"><div class="text-2xl mb-1">🏫</div><h4 class="font-bold text-sm">Horta EDU</h4></button>
+</div></div></div>
+<!-- EDU and remaining screens loaded from previous full version - see commit history if incomplete -->
+<div id="screen-catalog" class="screen"><div class="p-5"><div class="flex items-center mb-4"><button onclick="showScreen('screen-dashboard')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center premium-shadow mr-3"><i class="fa-solid fa-chevron-left"></i></button><h2 class="text-2xl font-bold">Catálogo</h2></div>
+<input id="search-plants" oninput="filterPlants()" placeholder="Buscar planta..." class="w-full p-4 rounded-2xl bg-white premium-shadow border-0 mb-3 outline-none">
+<div id="cat-filters" class="flex gap-2 overflow-x-auto pb-2 mb-3 text-xs font-semibold">
+<button onclick="setCatFilter('')" class="cat-f px-3 py-1.5 rounded-full bg-emerald-700 text-white whitespace-nowrap" data-cat="">Todas</button>
+<button onclick="setCatFilter('hortalica')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="hortalica">Hortaliças</button>
+<button onclick="setCatFilter('legume')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="legume">Legumes</button>
+<button onclick="setCatFilter('erva')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="erva">Ervas</button>
+<button onclick="setCatFilter('frutifera')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="frutifera">Frutíferas</button>
+<button onclick="setCatFilter('panc')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="panc">PANC</button>
+<button onclick="setCatFilter('adubacao_verde')" class="cat-f px-3 py-1.5 rounded-full bg-white text-gray-600 premium-shadow whitespace-nowrap" data-cat="adubacao_verde">Adubo verde</button>
+</div>
+<p id="catalog-count" class="text-xs text-gray-400 mb-2"></p>
+<div id="plant-list" class="grid grid-cols-2 gap-3"></div></div></div>
