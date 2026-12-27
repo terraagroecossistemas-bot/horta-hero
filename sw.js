@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horta-hero-v8';
+const CACHE_NAME = 'horta-hero-v10';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -6,7 +6,12 @@ const urlsToCache = [
   '/edu.js',
   '/plantas.json',
   '/edu.json',
-  '/manifest.json'
+  '/manifest.json',
+  '/index.part0.txt',
+  '/index.part1.txt',
+  '/index.part2.txt',
+  '/index.part3.txt',
+  '/index.part4.txt'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(
